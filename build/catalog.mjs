@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PHONE_TEXT } from './data/contact.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'build', 'out');
 const { categories, products } = JSON.parse(fs.readFileSync(path.join(OUT, 'catalog-data.json'), 'utf8'));
@@ -40,10 +41,10 @@ article h3{font-size:9.5pt;margin:2.5mm 0 .5mm;line-height:1.25}article .ne{marg
 .end h2{font-size:24pt;margin:0 0 3mm}.end .ne{font-size:16pt;color:#9a4f20;margin:0 0 8mm}.end ul{padding-left:5mm;line-height:1.9}.end .box{margin-top:10mm;padding:8mm;border-radius:4mm;background:#f2ede4}
 </style></head><body>
 <section class="page cover"><div><p class="k">Showroom &amp; workshop · Kathmandu</p><h1>Shristi<br>Furniture</h1><p class="ne">श्रृष्टि फर्निचर — क्याटलग</p><p>Furniture for homes, offices, hotels and shops. Ready-made or built to your size, wood and finish.</p><p class="ne">घर, कार्यालय, होटल र पसलका लागि फर्निचर। तयारी वा तपाईँको नाप, काठ र फिनिशमा बनाइने।</p></div>
-<img class="hero" src="thumbs/bed-single.jpg" alt=""><div><p>Phone / फोन: +977 98XXXXXXXX &nbsp;·&nbsp; WhatsApp: +977 98XXXXXXXX</p><p>Prices in Nepali rupees (रू). Photos are for style reference. / मूल्य नेपाली रुपैयाँमा। फोटो शैली हेर्नका लागि हो।</p></div></section>
+<img class="hero" src="thumbs/bed-single.jpg" alt=""><div><p>Phone / फोन: ${PHONE_TEXT} &nbsp;·&nbsp; WhatsApp: ${PHONE_TEXT}</p><p>Prices in Nepali rupees (रू). Photos are for style reference. / मूल्य नेपाली रुपैयाँमा। फोटो शैली हेर्नका लागि हो।</p></div></section>
 ${pages}
 <section class="page end"><h2>Services</h2><p class="ne">सेवाहरू</p><ul><li>Made-to-order furniture · नापअनुसार बनाइने फर्निचर</li><li>Modular kitchen &amp; wardrobe · मोड्युलर किचन र वार्डरोब</li><li>Repair, polish &amp; painting · मर्मत, पालिश र रङरोगन</li><li>Re-upholstery · रि-अप्होल्स्ट्री</li><li>Home &amp; office interior fit-outs · घर र कार्यालयको इन्टेरियर</li></ul>
-<div class="box"><p><b>Visit or call us · भेट्नुहोस् वा फोन गर्नुहोस्</b></p><p>+977 98XXXXXXXX · WhatsApp · Sunday–Friday 10:00–18:00 / आइतबार–शुक्रबार बिहान १०:०० – साँझ ६:००</p><p>shristifurniture.com.np</p></div></section>
+<div class="box"><p><b>Visit or call us · भेट्नुहोस् वा फोन गर्नुहोस्</b></p><p>${PHONE_TEXT} · WhatsApp · Sunday–Friday 10:00–18:00 / आइतबार–शुक्रबार बिहान १०:०० – साँझ ६:००</p><p>shristifurniture.com.np</p></div></section>
 </body></html>`;
 fs.writeFileSync(path.join(OUT, 'catalog.html'), html);
 console.log('catalog.html written;', products.length, 'products');
