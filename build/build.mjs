@@ -6,16 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { EN, NE } from './data/strings.mjs';
 import { CATEGORIES, PRODUCTS } from './data/products.mjs';
 import { SERVICES } from './data/services.mjs';
+import { WA, PHONE, PHONE_TEXT } from './data/contact.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const OUT = path.join(ROOT, 'build', 'out');
 const SITE = 'https://shristifurniture.com.np';
 const CATALOG = '/catalog/shristi-furniture-catalog.pdf';
-// TODO(owner): real numbers. Digits only with country code for WhatsApp.
-const WA = '9779800000000';
-const PHONE = '+9779800000000';
-const PHONE_TEXT = '+977 98XXXXXXXX';
 const LANGS = { en: EN, ne: NE };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -276,7 +273,7 @@ function contact(lang) {
   const body = `<section class="page-head" id="top"><div class="wrap"><h1>${esc(t.contact_h1)}</h1></div></section>
 <section class="section tight"><div class="wrap contact-grid">
  <dl class="contact-list">
-  <div><dt>${esc(t.phone)}</dt><!-- TODO(owner): real phone number. --><dd><a href="tel:${PHONE}">${PHONE_TEXT}</a></dd></div>
+  <div><dt>${esc(t.phone)}</dt><dd><a href="tel:${PHONE}">${PHONE_TEXT}</a></dd></div>
   <div><dt>${esc(t.whatsapp)}</dt><dd><a href="https://wa.me/${WA}" rel="noopener">${esc(t.msg_us)}</a></dd></div>
   <div><dt>${esc(t.showroom)}</dt><!-- TODO(owner): real address and Google Maps link. --><dd>${esc(t.address_v)}<br><a href="https://maps.google.com/" rel="noopener">${esc(t.map)}</a></dd></div>
   <div><dt>${esc(t.hours)}</dt><!-- TODO(owner): real opening hours. --><dd>${esc(t.hours_v)}</dd></div>
