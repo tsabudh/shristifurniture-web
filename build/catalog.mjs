@@ -17,7 +17,7 @@ for (const c of categories) {
   const items = products.filter((p) => p.cat === c.key);
   for (let i = 0; i < items.length; i += PER_PAGE) {
     const chunk = items.slice(i, i + PER_PAGE);
-    pages += `<section class="page"><header class="ph"><div><h2>${esc(c.en)}</h2><p class="ne">${esc(c.ne)}</p></div><span>Shristi Furniture · श्रृष्टि फर्निचर</span></header><div class="grid">${chunk.map((p) => `
+    pages += `<section class="page"><header class="ph"><div><h2>${esc(c.en)}</h2><p class="ne">${esc(c.ne)}</p></div><span>Shristi Furniture · सृष्टि फर्निचर</span></header><div class="grid">${chunk.map((p) => `
 <article><img src="thumbs/${p.key}.jpg" alt=""><h3>${esc(p.en)}</h3><p class="ne">${esc(p.ne)}</p><p class="pr">${price(p)}</p></article>`).join('')}</div>
 <footer class="pf">${esc(c.en)} · ${esc(c.ne)}</footer></section>`;
   }
@@ -40,7 +40,7 @@ article h3{font-size:9.5pt;margin:2.5mm 0 .5mm;line-height:1.25}article .ne{marg
 .pf{position:absolute;left:14mm;right:14mm;bottom:7mm;font-size:7.5pt;color:#8c7f71;border-top:1px solid #e6ddd0;padding-top:2mm}
 .end h2{font-size:24pt;margin:0 0 3mm}.end .ne{font-size:16pt;color:#9a4f20;margin:0 0 8mm}.end ul{padding-left:5mm;line-height:1.9}.end .box{margin-top:10mm;padding:8mm;border-radius:4mm;background:#f2ede4}
 </style></head><body>
-<section class="page cover"><div><p class="k">Showroom &amp; workshop · Kathmandu</p><h1>Shristi<br>Furniture</h1><p class="ne">श्रृष्टि फर्निचर — क्याटलग</p><p>Furniture for homes, offices, hotels and shops. Ready-made or built to your size, wood and finish.</p><p class="ne">घर, कार्यालय, होटल र पसलका लागि फर्निचर। तयारी वा तपाईँको नाप, काठ र फिनिशमा बनाइने।</p></div>
+<section class="page cover"><div><p class="k">Showroom &amp; workshop · Baglung</p><h1>Shristi<br>Furniture</h1><p class="ne">सृष्टि फर्निचर — क्याटलग</p><p>Furniture for homes, offices, hotels and shops. Ready-made or built to your size, wood and finish.</p><p class="ne">घर, कार्यालय, होटल र पसलका लागि फर्निचर। तयारी वा तपाईँको नाप, काठ र फिनिशमा बनाइने।</p></div>
 <img class="hero" src="thumbs/bed-single.jpg" alt=""><div><p>Phone / फोन: ${PHONE_TEXT} &nbsp;·&nbsp; WhatsApp: ${PHONE_TEXT}</p><p>Prices in Nepali rupees (रू). Photos are for style reference. / मूल्य नेपाली रुपैयाँमा। फोटो शैली हेर्नका लागि हो।</p></div></section>
 ${pages}
 <section class="page end"><h2>Services</h2><p class="ne">सेवाहरू</p><ul><li>Made-to-order furniture · नापअनुसार बनाइने फर्निचर</li><li>Modular kitchen &amp; wardrobe · मोड्युलर किचन र वार्डरोब</li><li>Repair, polish &amp; painting · मर्मत, पालिश र रङरोगन</li><li>Re-upholstery · रि-अप्होल्स्ट्री</li><li>Home &amp; office interior fit-outs · घर र कार्यालयको इन्टेरियर</li></ul>
