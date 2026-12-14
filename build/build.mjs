@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { EN, NE } from './data/strings.mjs';
 import { CATEGORIES, PRODUCTS } from './data/products.mjs';
 import { SERVICES } from './data/services.mjs';
-import { WA, PHONE, PHONE_TEXT } from './data/contact.mjs';
+import { WA, PHONE, PHONE_TEXT, MAPS_URL } from './data/contact.mjs';
+import { SHOP_PHOTOS } from './data/shop-photos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
@@ -27,11 +28,17 @@ const products = PRODUCTS.map(([slug, cat, nameEn, nameNe, descEn, descNe], i) =
   const key = slug.split('/')[1];
   const dir = path.join(PUB, 'images', 'products', slug);
   if (!fs.existsSync(dir)) throw new Error(`No images for ${slug}`);
-  const images = fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).sort().map((f) => `/images/products/${slug}/${f}`);
-  if (!images.length) throw new Error(`Empty image folder: ${slug}`);
+  const stock = fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).sort().map((f) => `/images/products/${slug}/${f}`);
+  if (!stock.length) throw new Error(`Empty image folder: ${slug}`);
+  // The shop's own photos come first, so cards, product pages and the catalog lead with real work.
+  const images = [...SHOP_PHOTOS.filter((s) => s.key === key).map((s) => s.file), ...stock];
   return { i, slug, key, cat, en: { name: nameEn, desc: descEn }, ne: { name: nameNe, desc: descNe }, images, price: prices.get(key) ?? null };
 });
 const byKey = Object.fromEntries(products.map((p) => [p.key, p]));
+for (const s of SHOP_PHOTOS) {
+  if (s.key !== 'showroom' && !byKey[s.key]) throw new Error(`Shop photo for unknown product: ${s.key}`);
+  if (!fs.existsSync(path.join(PUB, s.file))) throw new Error(`Missing shop photo: ${s.file}`);
+}
 const imgsOf = (dirSlug) => {
   const dir = path.join(PUB, 'images', 'products', dirSlug);
   return fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).sort().map((f) => `/images/products/${dirSlug}/${f}`);
@@ -238,16 +245,16 @@ function service(lang, s) {
 }
 
 function galleryItems(lang) {
-  const items = [];
-  for (const src of byKey['bed-single'].images) items.push({ src, label: byKey['bed-single'][lang].name, href: pUrl(lang, byKey['bed-single']) });
-  for (const k of ['hotel-room', 'cafe-furniture', 'lobby-sofas', 'dining-set-6', 'sofa-set', 'wardrobe-hinged', 'bed-king', 'workstation']) {
-    const p = byKey[k]; items.push({ src: p.images[0], label: p[lang].name, href: pUrl(lang, p) });
+  // Only the shop's own photos. Take one photo per product in turn so neighbouring photos differ.
+  const groups = new Map();
+  for (const s of SHOP_PHOTOS) { if (!groups.has(s.key)) groups.set(s.key, []); groups.get(s.key).push(s); }
+  const queues = [...groups.values()], items = [];
+  while (queues.some((q) => q.length)) for (const q of queues) {
+    const s = q.shift(); if (!s) continue;
+    const p = byKey[s.key];
+    items.push(p ? { src: s.file, label: p[lang].name, href: pUrl(lang, p) } : { src: s.file, label: LANGS[lang].showroom_label, href: href(lang, '/contact/') });
   }
-  for (const s of [SERVICES[1], SERVICES[4]]) for (const src of s.images.flatMap((d) => imgsOf(d).slice(0, 2))) items.push({ src, label: s[lang].title, href: href(lang, `/services/${s.slug}/`) });
-  // spread single beds and others so the first few are varied
-  const beds = items.slice(0, 12), rest = items.slice(12), mixed = [];
-  while (beds.length || rest.length) { if (rest.length) mixed.push(rest.shift()); if (beds.length) mixed.push(beds.shift()); if (beds.length) mixed.push(beds.shift()); }
-  return mixed;
+  return items;
 }
 
 function gallery(lang) {
@@ -259,7 +266,7 @@ function gallery(lang) {
 
 function about(lang) {
   const t = LANGS[lang];
-  const img = imgsOf('services/made-to-order')[0];
+  const img = SHOP_PHOTOS.find((s) => s.key === 'showroom').file;
   const vals = [1, 2, 3, 4].map((n) => `<li class="reveal"><h3>${esc(t[`about_v${n}`])}</h3><p>${esc(t[`about_v${n}p`])}</p></li>`).join('');
   const body = `<section class="page-head" id="top"><div class="wrap"><h1>${esc(t.about_h1)}</h1></div></section>
 <section class="section tight"><div class="wrap split"><img class="about-img" src="${img}" alt="" loading="lazy"><div><p class="lead">${esc(t.about_p1)}</p><p class="lead">${esc(t.about_p2)}</p><div class="cta-row"><a class="btn btn-primary" href="${href(lang, '/contact/')}">${esc(t.nav_contact)}</a></div></div></div></section>
@@ -275,7 +282,7 @@ function contact(lang) {
  <dl class="contact-list">
   <div><dt>${esc(t.phone)}</dt><dd><a href="tel:${PHONE}">${PHONE_TEXT}</a></dd></div>
   <div><dt>${esc(t.whatsapp)}</dt><dd><a href="https://wa.me/${WA}" rel="noopener">${esc(t.msg_us)}</a></dd></div>
-  <div><dt>${esc(t.showroom)}</dt><!-- TODO(owner): real address and Google Maps link. --><dd>${esc(t.address_v)}<br><a href="https://maps.google.com/" rel="noopener">${esc(t.map)}</a></dd></div>
+  <div><dt>${esc(t.showroom)}</dt><dd>${esc(t.address_v)}<br><a href="${MAPS_URL}" rel="noopener">${esc(t.map)}</a></dd></div>
   <div><dt>${esc(t.hours)}</dt><!-- TODO(owner): real opening hours. --><dd>${esc(t.hours_v)}</dd></div>
  </dl>
  <form class="quote" data-wa="${WA}" data-greet="${esc(t.wa_hi)}" data-name="${esc(t.f_name)}">
